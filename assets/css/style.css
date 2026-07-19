@@ -1,0 +1,229 @@
+/* 
+ * Custom Styling for Inventory & Sales Management System
+ * Premium Modern Aesthetic
+ */
+
+:root {
+    --primary-color: #3b82f6; /* Modern Blue */
+    --primary-dark: #1d4ed8;
+    --sidebar-bg: #0f172a; /* Slate 900 */
+    --sidebar-hover: #1e293b; /* Slate 800 */
+    --sidebar-active: #2563eb;
+    --bg-light: #f8fafc;
+    --border-color: #e2e8f0;
+    --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+/* Sidebar Layout */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+#sidebar {
+    min-width: 260px;
+    max-width: 260px;
+    background: var(--sidebar-bg);
+    color: #94a3b8;
+    transition: all 0.3s;
+    min-height: 100vh;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+#sidebar.active {
+    margin-left: -260px;
+}
+
+#sidebar .sidebar-header {
+    padding: 20px;
+    background: #020617; /* Darker Slate */
+    border-bottom: 1px solid #1e293b;
+}
+
+#sidebar .sidebar-header h4 {
+    margin: 0;
+    color: #fff;
+    font-weight: 700;
+}
+
+#sidebar ul.components {
+    padding: 15px 0;
+}
+
+#sidebar ul li {
+    padding: 2px 15px;
+}
+
+#sidebar ul li a {
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+#sidebar ul li a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+#sidebar ul li a:hover {
+    color: #fff;
+    background: var(--sidebar-hover);
+}
+
+#sidebar ul li.active > a {
+    color: #fff;
+    background: var(--sidebar-active);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Main Content Area */
+#content {
+    width: 100%;
+    min-height: 100vh;
+    transition: all 0.3s;
+}
+
+.main-navbar {
+    background-color: #fff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 25px;
+}
+
+.content-body {
+    padding: 25px;
+}
+
+/* Cards & Elements */
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05);
+}
+
+.stat-card-icon {
+    font-size: 2.2rem;
+    opacity: 0.8;
+}
+
+/* POS Screen Styles */
+.pos-product-card {
+    cursor: pointer;
+    transition: border 0.2s;
+}
+
+.pos-product-card:hover {
+    border-color: var(--primary-color);
+}
+
+.cart-table-container {
+    max-height: 450px;
+    overflow-y: auto;
+}
+
+/* Tables and Data List UI */
+.table {
+    border-color: var(--border-color);
+}
+
+.table th {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Custom inputs */
+.form-control, .form-select {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Low stock alert pulse */
+.pulse-warning {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+    }
+}
+
+/* Printable Invoices / Receipts Formats */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #print-invoice-area, #print-invoice-area * {
+        visibility: visible;
+    }
+    #print-invoice-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 12px;
+        color: #000;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Printable Reports format override */
+@media print {
+    .print-report-header {
+        visibility: visible !important;
+    }
+    #print-report-area, #print-report-area * {
+        visibility: visible;
+    }
+    #print-report-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}
